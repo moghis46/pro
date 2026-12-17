@@ -52,7 +52,7 @@ jobs:
         - name: Ending message
           run: echo "completed"
   rolling-back:
-     needs: deploy-applications
+     needs: Produce-artifacts
      runs-on: windows-latest
      if: failure()
      steps:
