@@ -20,12 +20,40 @@ jobs:
         - name: Ending message
           run: echo "completed"
   component-B:
-     needs: [stage-Component-A , starting-point]
+     needs: starting-point
      runs-on: ubuntu-latest
      steps:
         - name: Welcome Message
           run: echo "this is my 3rd pipe"
         - name: Ending message
           run: echo "completed"
-
-
+  component-C:
+     needs: starting-point
+     runs-on: ubuntu-latest
+     steps:
+        - name: Welcome Message
+          run: echo "this is my 3rd pipe"
+        - name: Ending message
+          run: echo "completed"
+  Produce-artifacts:
+     needs: [stage-Component-A, component-B, component-C]
+     runs-on: ubuntu-latest
+     steps:
+        - name: Welcome Message
+          run: echo "this is my 3rd pipe"
+        - name: Ending message
+          run: echo "completed"
+  deploy-applications:
+     needs: Produce-artifacts
+     runs-on: ubuntu-latest
+     steps:
+        - name: Welcome Message
+          run: echo "this is my 3rd pipe"
+        - name: Ending message
+          run: echo "completed"
+  rolling-back:
+     needs: deploy-applications
+     runs-on: windows-latest
+     if: failure()
+     steps:
+     - run: echo rolling back
