@@ -19,4 +19,12 @@ jobs:
           run: echo "this is my 2nd pipe"
         - name: Ending message
           run: echo "completed"
+  component-B:
+     runs-on: ubuntu-latest
+     steps:
+        - name: Welcome Message
+          run: echo "this is my 3rd pipe"
+        - name: Ending message
+          run: echo "completed"
+
 
