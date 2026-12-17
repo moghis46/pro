@@ -11,3 +11,11 @@ jobs:
           run: echo "this is my first pipe"
         - name: Ending message
           run: echo "completed"
+  stage-Component-A:
+     runs-on: ubuntu-latest
+     steps:
+        - name: Welcome Message
+          run: echo "this is my 2nd pipe"
+        - name: Ending message
+          run: echo "completed"
+
