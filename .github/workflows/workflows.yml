@@ -51,7 +51,7 @@ jobs:
           echo "Deploy application"
           exit 1
   rolling-back:
-     needs: Produce-artifacts
+     needs: deploy-application
      runs-on: windows-latest
      if: failure()
      steps:
