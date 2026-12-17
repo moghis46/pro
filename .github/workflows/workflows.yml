@@ -12,6 +12,7 @@ jobs:
         - name: Ending message
           run: echo "completed"
   stage-Component-A:
+     needs: starting-point
      runs-on: ubuntu-latest
      steps:
         - name: Welcome Message
