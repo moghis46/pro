@@ -47,9 +47,10 @@ jobs:
     needs: Produce-artifacts
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          echo "Deploy application"
-          exit 1
+        - name: Welcome Message
+          run: echo "this is my 3rd pipe"
+        - name: Ending message
+          run: echo "completed"
   rolling-back:
      needs: deploy-application
      runs-on: windows-latest
